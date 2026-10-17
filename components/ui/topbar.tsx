@@ -7,7 +7,7 @@ import {
   FaVolumeUp,
   FaSignal,
 } from "react-icons/fa";
-import { BatteryComponent } from "@/components/ui/battery";
+import { IOSBattery, MacOSBattery } from "@/components/ui/battery";
 import { IoIosSwitch } from "react-icons/io";
 
 import { cn } from "@/lib/utils";
@@ -16,24 +16,9 @@ import { TimeComponent, DateComponent } from "../time";
 
 const buttonClassNames = "active:bg-primary/10 px-2 rounded-xs h-full";
 
-export const Topbar = ({
-  openApp,
-  unlocked,
-}: {
-  openApp: string | null;
-  unlocked: boolean;
-}) => {
+export const MobileTopbar = () => {
   return (
-    <>
-      <MobileTopbar />
-      <DesktopTopbar openApp={openApp} unlocked={unlocked} />
-    </>
-  );
-};
-
-const MobileTopbar = () => {
-  return (
-    <div className="relative flex justify-between items-center w-full md:hidden">
+    <div className="relative flex justify-between items-center w-full">
       <TimeComponent
         hour="numeric"
         minute="2-digit"
@@ -43,13 +28,13 @@ const MobileTopbar = () => {
       <div className="flex items-center gap-x-2">
         <FaSignal className="w-3 h-3" />
         <FaWifi className="w-3 h-3" />
-        <BatteryComponent />
+        <IOSBattery />
       </div>
     </div>
   );
 };
 
-const DesktopTopbar = ({
+export const DesktopTopbar = ({
   openApp,
   unlocked,
 }: {
@@ -59,7 +44,7 @@ const DesktopTopbar = ({
   return (
     <div
       className={cn(
-        "hidden fixed top-0 left-0 right-0 h-6 bg-transparent backdrop-blur-sm md:flex duration-500 transition-all items-center text-sm z-50 justify-between select-none px-3",
+        "fixed top-0 left-0 right-0 h-6 bg-transparent backdrop-blur-sm flex duration-500 transition-all items-center text-sm z-50 justify-between select-none px-3",
         "opacity-0 -translate-y-full",
         unlocked && "opacity-100 translate-y-0",
         openApp === "skills" && "z-0",
@@ -88,7 +73,7 @@ const DesktopTopbar = ({
           <FaVolumeUp className="w-4 h-4" />
         </button>
         <button className={buttonClassNames}>
-          <BatteryComponent />
+          <MacOSBattery />
         </button>
         <button className={buttonClassNames}>
           <FaBluetoothB className="w-4 h-4" />

@@ -24,9 +24,8 @@ const useItemsPerPage = () => {
 
   useEffect(() => {
     const update = () => {
-      setItemsPerPage(
-        window.innerWidth >= 1280 ? (window.innerWidth >= 768 ? 24 : 18) : 12,
-      );
+      const width = window.innerWidth;
+      setItemsPerPage(width >= 1280 ? 24 : width >= 768 ? 18 : 12);
     };
     update();
     window.addEventListener("resize", update);
@@ -120,7 +119,8 @@ export const LaunchpadWindow = ({ onClose }: { onClose: () => void }) => {
     if (wheelLocked.current) return;
     wheelLocked.current = true;
     setTimeout(() => (wheelLocked.current = false), 250);
-    e.deltaY > 0 ? goNext() : goPrev();
+    if (e.deltaY > 0) goNext();
+    else goPrev();
   };
 
   const handleDragStart = (x: number) => {
@@ -134,7 +134,8 @@ export const LaunchpadWindow = ({ onClose }: { onClose: () => void }) => {
     dragStart.current = null;
     if (Math.abs(diff) < DRAG_THRESHOLD) return;
     didDrag.current = true;
-    diff > 0 ? goNext() : goPrev();
+    if (diff > 0) goNext();
+    else goPrev();
   };
 
   const handleBackdropClick = () => {
@@ -171,7 +172,10 @@ export const LaunchpadWindow = ({ onClose }: { onClose: () => void }) => {
           type="text"
           placeholder="🔍︎ Search"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setCurrentPage(0);
+          }}
           className="text-center border w-64 rounded-lg text-white/80 bg-white/20 backdrop-blur-md focus:bg-white/30 focus:outline-none transition-colors select-none"
         />
       </div>

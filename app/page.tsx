@@ -2,8 +2,9 @@
 import Image from "next/image";
 
 import { usePortfolioStore } from "@/hooks/use-portfolio-store";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 
-import { Topbar } from "@/components/ui/topbar";
+import { MobileTopbar, DesktopTopbar } from "@/components/ui/topbar";
 import { LockScreen } from "@/components/desktop/lock-screen";
 import { AboutWindow } from "@/components/desktop/about";
 import { LaunchpadWindow } from "@/components/desktop/skill";
@@ -13,20 +14,18 @@ import { ProjectsWindow } from "@/components/desktop/project";
 import { Apps } from "@/components/mobile/apps";
 
 import { AnimatePresence } from "motion/react";
-import { Dock } from "@/components/ui/dock";
+import { MobileDock, DesktopDock } from "@/components/ui/dock";
 
 export default function Home() {
-  return (
-    <>
-      <MobileView />
-      <DesktopView />
-    </>
-  );
+  const isMobile = useIsMobile();
+
+  if (isMobile === null) return null;
+  return isMobile ? <MobileView /> : <DesktopView />;
 }
 
 const MobileView = () => {
   return (
-    <div className="block md:hidden relative text-white h-svh p-3">
+    <div className="relative text-white h-svh p-3">
       <div className="fixed inset-0 -z-10">
         <Image
           src="/mobile-wallpaper.jpg"
@@ -38,9 +37,9 @@ const MobileView = () => {
           quality={100}
         />
       </div>
-      <Topbar openApp={null} unlocked={true} />
+      <MobileTopbar />
       <Apps />
-      <Dock />
+      <MobileDock />
     </div>
   );
 };
@@ -49,7 +48,7 @@ const DesktopView = () => {
   const { unlocked, setUnlocked, openApp, setOpenApp } = usePortfolioStore();
 
   return (
-    <div className="hidden md:block relative h-screen">
+    <div className="relative h-screen">
       <div className="fixed inset-0 -z-10">
         <Image
           src="/mac_tahoe_wallpaper.jpg"
@@ -62,7 +61,7 @@ const DesktopView = () => {
         />
       </div>
 
-      <Topbar openApp={openApp} unlocked={unlocked} />
+      <DesktopTopbar openApp={openApp} unlocked={unlocked} />
       <div className="relative h-screen overflow-hidden">
         <LockScreen onUnlocked={setUnlocked} />
         <AnimatePresence>
@@ -90,7 +89,7 @@ const DesktopView = () => {
           )}
         </AnimatePresence>
       </div>
-      <Dock />
+      <DesktopDock />
     </div>
   );
 };

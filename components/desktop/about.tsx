@@ -18,7 +18,9 @@ export const AboutWindow = ({ onClose }: { onClose: () => void }) => {
   return (
     <WindowWrapper
       onClose={onClose}
-      className="w-162.5 h-105 bg-white"
+      className="bg-white"
+      width="650px"
+      height="420px"
       sidebarContent={<NotesSidebarList firstLine={noteText.split("\n")[0]} />}
       mainTitleContent={<NotesToolbar />}
       mainContent={<NotesTextEditor value={noteText} onChange={setNoteText} />}

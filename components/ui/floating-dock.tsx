@@ -19,24 +19,7 @@ import { Separator } from "./separator";
 
 import { useRef, useState } from "react";
 
-export const FloatingDock = ({
-  items,
-  desktopClassName,
-  mobileClassName,
-}: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
-  desktopClassName?: string;
-  mobileClassName?: string;
-}) => {
-  return (
-    <>
-      <FloatingDockDesktop items={items} className={desktopClassName} />
-      <FloatingDockMobile items={items} className={mobileClassName} />
-    </>
-  );
-};
-
-const FloatingDockDesktop = ({
+export const FloatingDockDesktop = ({
   items,
   className,
 }: {
@@ -49,7 +32,7 @@ const FloatingDockDesktop = ({
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "mx-auto hidden h-16 items-end gap-3 rounded-2xl px-2 pb-2 md:flex",
+        "mx-auto flex h-16 items-end gap-3 rounded-2xl px-2 pb-2",
         className,
       )}
     >
@@ -68,7 +51,7 @@ const FloatingDockDesktop = ({
   );
 };
 
-const FloatingDockMobile = ({
+export const FloatingDockMobile = ({
   items,
   className,
 }: {
@@ -79,7 +62,7 @@ const FloatingDockMobile = ({
   return (
     <div
       className={cn(
-        "mx-auto w-full flex h-20 items-center justify-evenly rounded-2xl px-2 md:hidden",
+        "mx-auto w-full flex h-20 items-center justify-evenly rounded-2xl px-2",
         className,
       )}
     >

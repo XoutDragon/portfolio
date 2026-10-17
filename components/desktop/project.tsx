@@ -222,7 +222,7 @@ const ProjectGrid = ({
         </div>
       </div>
       <div className="h-6  border-t border-gray-300/65 flex items-center px-4 shrink-0">
-        <span className=" text-[10px]">{projects.length} items</span>
+        <span className=" text-[10px]">{filtered.length} items</span>
       </div>
     </div>
   );
@@ -237,7 +237,9 @@ const ProjectDetail = ({
 }) => (
   <WindowWrapper
     onClose={onClose}
-    className="bg-white w-140! h-100!"
+    className="bg-white"
+    width="560px"
+    height="400px"
     mainContent={
       <div className="p-5 flex flex-col gap-4 h-full">
         <div className="flex items-center gap-3">

@@ -18,6 +18,8 @@ import {
 interface WindowWrapperProps {
   onClose: () => void;
   className?: string;
+  width?: string;
+  height?: string;
   sidebarTitleContent?: React.ReactNode;
   sidebarContent?: React.ReactNode;
   mainTitleContent?: React.ReactNode;
@@ -27,6 +29,8 @@ interface WindowWrapperProps {
 export const WindowWrapper = ({
   onClose,
   className,
+  width = "50vh",
+  height = "50vh",
   sidebarTitleContent,
   sidebarContent,
   mainTitleContent,
@@ -62,8 +66,8 @@ export const WindowWrapper = ({
           : {
               opacity: 1,
               scale: 1,
-              width: "50vh",
-              height: "calc(50vh)",
+              width,
+              height,
               borderRadius: 12,
             }
       }

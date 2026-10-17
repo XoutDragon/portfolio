@@ -1,23 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 import { FaBatteryEmpty } from "react-icons/fa";
 
-export const BatteryComponent = () => {
-  // Make this dynamic later
-  const [batteryLevel, setBatteryLevel] = useState(100);
-
-  return (
-    <>
-      <IOSBattery batteryLevel={batteryLevel} className="md:hidden" />
-      <MacOSBattery batteryLevel={batteryLevel} className="hidden md:flex" />
-    </>
-  );
-};
-
-const MacOSBattery = ({
+export const MacOSBattery = ({
   batteryLevel = 100,
   className,
 }: {
@@ -39,16 +27,18 @@ const MacOSBattery = ({
 };
 
 export const IOSBattery = ({
-  batteryLevel = 68,
+  batteryLevel = 100,
   className,
 }: {
   batteryLevel?: number;
   className?: string;
 }) => {
+  const maskId = useId();
+
   return (
     <svg viewBox="0 0 30 16" className={cn("w-6 ", className)}>
       <defs>
-        <mask id="battery">
+        <mask id={maskId}>
           <rect width={28} height={16} fill="white" />
           <text
             x="45%"
@@ -62,7 +52,7 @@ export const IOSBattery = ({
           </text>
         </mask>
       </defs>
-      <rect width={28} height={16} rx={2} fill="white" mask="url(#battery)" />
+      <rect width={28} height={16} rx={2} fill="white" mask={`url(#${maskId})`} />
       <rect width={4} height={4} fill="white" x={29} y={6} rx={1} />
     </svg>
   );

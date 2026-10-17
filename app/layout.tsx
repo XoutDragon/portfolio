@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={cn("h-full", "antialiased", roboto.className)}>
-      <body>
+      <body className="bg-black">
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>

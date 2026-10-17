@@ -1,18 +1,12 @@
 import Image from "next/image";
 import { motion } from "motion/react";
-import { FloatingDock } from "@/components/ui/floating-dock";
+import {
+  FloatingDockDesktop,
+  FloatingDockMobile,
+} from "@/components/ui/floating-dock";
 import { cn, getIcon } from "@/lib/utils";
 import socials from "@/data/socials.json";
 import { usePortfolioStore } from "@/hooks/use-portfolio-store";
-
-export const Dock = () => {
-  return (
-    <>
-      <DesktopDock className="md:flex hidden" />
-      <MobileDock className="md:hidden flex" />
-    </>
-  );
-};
 
 export const MobileDock = ({ className }: { className?: string }) => {
   const { setOpenApp } = usePortfolioStore();
@@ -28,7 +22,7 @@ export const MobileDock = ({ className }: { className?: string }) => {
         >
           <Image
             src="/imessage.png"
-            alt="About"
+            alt="Contact"
             fill
             className="object-contain scale-115"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -38,24 +32,6 @@ export const MobileDock = ({ className }: { className?: string }) => {
     },
     {
       title: "About",
-      href: "#",
-      icon: (
-        <div
-          className="w-full h-full relative"
-          onClick={() => setOpenApp("about")}
-        >
-          <Image
-            src="/notes.png"
-            alt="About"
-            fill
-            className="object-contain scale-115"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-        </div>
-      ),
-    },
-    {
-      title: "E",
       href: "#",
       icon: (
         <div
@@ -100,9 +76,9 @@ export const MobileDock = ({ className }: { className?: string }) => {
         className,
       )}
     >
-      <FloatingDock
+      <FloatingDockMobile
         items={items}
-        mobileClassName="bg-white/20 backdrop-blur-lg border-white/10"
+        className="bg-white/20 backdrop-blur-lg border-white/10"
       />
     </div>
   );
@@ -122,7 +98,7 @@ export const DesktopDock = ({ className }: { className?: string }) => {
         >
           <Image
             src="/finder.png"
-            alt="About"
+            alt="Projects"
             fill
             className="object-contain scale-115"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -140,7 +116,7 @@ export const DesktopDock = ({ className }: { className?: string }) => {
         >
           <Image
             src="/launchpad.png"
-            alt="About"
+            alt="Skills & Technologies"
             fill
             className="object-contain scale-115"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -158,7 +134,7 @@ export const DesktopDock = ({ className }: { className?: string }) => {
         >
           <Image
             src="/imessage.png"
-            alt="About"
+            alt="Contact"
             fill
             className="object-contain scale-115"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -248,9 +224,9 @@ export const DesktopDock = ({ className }: { className?: string }) => {
         className,
       )}
     >
-      <FloatingDock
+      <FloatingDockDesktop
         items={items}
-        desktopClassName="bg-white/20 backdrop-blur-lg border-white/10"
+        className="bg-white/20 backdrop-blur-lg border-white/10"
       />
     </motion.div>
   );

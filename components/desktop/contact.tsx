@@ -73,7 +73,7 @@ const MessageView = ({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: email || "Anonymous",
+          email,
           content: messageText,
         }),
       });
@@ -177,6 +177,7 @@ const MessageView = ({
               <textarea
                 value={input}
                 rows={1}
+                maxLength={2000}
                 placeholder="Message"
                 className="flex-1 bg-transparent text-black text-[13px] outline-none placeholder:text-black/30 resize-none max-h-24 py-0.5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none]"
                 onChange={(e) => {

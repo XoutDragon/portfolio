@@ -14,15 +14,17 @@ export const LockScreen = ({ onUnlocked }: { onUnlocked: () => void }) => {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => {
+    const timeout = setTimeout(() => {
       setUnlocked(true);
     }, 2000);
+    return () => clearTimeout(timeout);
   }, []);
 
   useEffect(() => {
     if (!startTyping) return;
     const length = 8;
     let i = 0;
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
 
     const interval = setInterval(() => {
       setPassword("•".repeat(i + 1));
@@ -30,14 +32,19 @@ export const LockScreen = ({ onUnlocked }: { onUnlocked: () => void }) => {
 
       if (i >= length) {
         clearInterval(interval);
-        setTimeout(() => {
-          setFadeOut(true);
-          setTimeout(onUnlocked, 800);
-        }, 400);
+        timeouts.push(
+          setTimeout(() => {
+            setFadeOut(true);
+            timeouts.push(setTimeout(onUnlocked, 800));
+          }, 400),
+        );
       }
     }, 120);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      timeouts.forEach(clearTimeout);
+    };
   }, [startTyping, onUnlocked]);
 
   return (
