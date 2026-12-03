@@ -1,5 +1,35 @@
 [
   {
+    "name": "MGR Lab OCR",
+    "description": "Won Best Use of Tiger Data (MLH) at YCP Hacks 2026. A full-stack web app that turns video of handwritten and typed lab labels into searchable records using the Gemini API, with label search, category management, and CSV export. Built with Next.js, TypeScript, Tiger Data (PostgreSQL), and Cloudinary by an 8-person student team.",
+    "link": "https://devpost.com/software/mgr-lab-ocr",
+    "github": "https://github.com/Team-YUHU/Lab-OCR-Frontend"
+  },
+  {
+    "name": "AI Alt Text Generator",
+    "description": "Won the Rolka Loube and Harrisburg University Hackathon. A Python tool that generates alt text for web images to improve accessibility for people with visual impairments, running AI models locally so images never leave the device.",
+    "link": "",
+    "github": "https://github.com/XoutDragon/alt-text-helper"
+  },
+  {
+    "name": "Dynamization Systems and PostgreSQL Extension",
+    "description": "Added write-ahead logging, checkpointing, and an external ISAM tree to a static-index dynamization framework in C++, cutting insert time 99.36% versus a B-tree. Then built a PostgreSQL index extension in C that runs 1.7x faster than PostgreSQL's B-tree on 1M inserts, trading off slower point lookups (1.7x) and range queries (3.8x).",
+    "link": "",
+    "github": "https://github.com/XoutDragon/de-psql"
+  },
+  {
+    "name": "GuildLeaderboard",
+    "description": "Front-end features for a production Hypixel SkyBlock leaderboard that made stats for 50K+ players and 1K+ guilds browsable, replacing a popular community leaderboard after it shut down. Built with Next.js, React, and Tailwind CSS.",
+    "link": "https://web.archive.org/web/20240713022218/https://guildleaderboard.com/",
+    "github": ""
+  },
+  {
+    "name": "Ratter Alert",
+    "description": "A Python Discord bot backed by SQLite that helped 125 servers flag community-reported accounts linked to remote access trojans (RATs), plus a Flask website explaining the bot so server owners could invite it easily. It later inspired a 110K-member server to build its own bot.",
+    "link": "",
+    "github": ""
+  },
+  {
     "name": "Portfolio",
     "description": "My portfolio showcasing my work and projects",
     "link": "/",
