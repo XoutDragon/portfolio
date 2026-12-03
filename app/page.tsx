@@ -38,7 +38,7 @@ const MobileView = () => {
         />
       </div>
       <MobileTopbar />
-      <Apps />
+      {/* <Apps /> */}
       <MobileDock />
     </div>
   );
