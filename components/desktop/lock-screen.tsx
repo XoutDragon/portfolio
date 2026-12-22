@@ -82,7 +82,7 @@ export const LockScreen = ({ onUnlocked }: { onUnlocked: () => void }) => {
 
           <div className="flex flex-col items-center gap-y-2">
             <Avatar size="sm">
-              <AvatarImage src="/xoutdragon.png" loading="eager" />
+              <AvatarImage src="/Jason Wang.jpg" loading="eager" />
             </Avatar>
             <h3 className="text-base font-medium">Jason Wang</h3>
             <IoChevronUpCircleOutline className="text-2xl animate-bounce" />
@@ -90,7 +90,7 @@ export const LockScreen = ({ onUnlocked }: { onUnlocked: () => void }) => {
         </div>
         <div className="h-screen flex flex-col items-center justify-center text-white gap-y-4">
           <Avatar size="lg">
-            <AvatarImage src="/xoutdragon.png" />
+            <AvatarImage src="/Jason Wang.jpg" />
           </Avatar>
           <h2 className="text-lg font-medium">Jason Wang</h2>
 

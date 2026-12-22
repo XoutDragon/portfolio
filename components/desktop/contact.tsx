@@ -131,7 +131,7 @@ const MessageView = ({
             <div className="flex-1 overflow-y-auto px-2">
               <SidebarUser
                 name="Jason Wang"
-                image="/xoutdragon.png"
+                image="/Jason Wang.jpg"
                 subtitle={
                   messages[messages.length - 1]?.content || "No messages"
                 }

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "This is my personal website showcasing my projects and skills. Feel free to explore and contact me if you have any questions or opportunities!",
   icons: {
-    icon: "/xoutdragon.png",
+    icon: "/Jason Wang.jpg",
   },
 };
 

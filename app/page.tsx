@@ -1,20 +1,20 @@
 "use client";
 import Image from "next/image";
 
-import { usePortfolioStore } from "@/hooks/use-portfolio-store";
 import { useIsMobile } from "@/hooks/use-is-mobile";
+import { usePortfolioStore } from "@/hooks/use-portfolio-store";
 
-import { MobileTopbar, DesktopTopbar } from "@/components/ui/topbar";
-import { LockScreen } from "@/components/desktop/lock-screen";
 import { AboutWindow } from "@/components/desktop/about";
-import { LaunchpadWindow } from "@/components/desktop/skill";
 import { ContactWindow } from "@/components/desktop/contact";
+import { LockScreen } from "@/components/desktop/lock-screen";
 import { ProjectsWindow } from "@/components/desktop/project";
+import { LaunchpadWindow } from "@/components/desktop/skill";
+import { DesktopTopbar, MobileTopbar } from "@/components/ui/topbar";
 
-import { Apps } from "@/components/mobile/apps";
-
+import { DesktopNote } from "@/components/desktop/desktop-note";
+import { DesktopDock, MobileDock } from "@/components/ui/dock";
 import { AnimatePresence } from "motion/react";
-import { MobileDock, DesktopDock } from "@/components/ui/dock";
+import { useState } from "react";
 
 export default function Home() {
   const isMobile = useIsMobile();
@@ -46,6 +46,7 @@ const MobileView = () => {
 
 const DesktopView = () => {
   const { unlocked, setUnlocked, openApp, setOpenApp } = usePortfolioStore();
+  const [showWelcome, setShowWelcome] = useState(true);
 
   return (
     <div className="relative h-screen">
@@ -63,6 +64,13 @@ const DesktopView = () => {
 
       <DesktopTopbar openApp={openApp} unlocked={unlocked} />
       <div className="relative h-screen overflow-hidden">
+        {unlocked && showWelcome && (
+          <DesktopNote
+            onClose={() => {
+              setShowWelcome(false);
+            }}
+          />
+        )}
         <LockScreen onUnlocked={setUnlocked} />
         <AnimatePresence>
           {openApp === "projects" && (
